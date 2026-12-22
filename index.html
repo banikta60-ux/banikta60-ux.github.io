@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#191b18">
+  <meta name="theme-color" content="#0A0A0A">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23101010'/%3E%3C/svg%3E">
   <meta name="description" content="Banikta — Roblox animator. A collection of animation work and experiments.">
   <title>Banikta — Roblox Animator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -1046,48 +1043,295 @@
       .price-policy { padding:17px; gap:12px; }
     }
 
+
+    /* A quieter layout: fewer effects, one project at a time. */
+    :root { --bg:#0A0A0A; --panel:#111; --panel-2:#171717; --accent:#B6FF00; --accent-ink:#0A0A0A; --line:rgba(255,255,255,.12); --text:#ededed; --muted:#a3a3a3; }
+    html, body { background:#0A0A0A; }
+    body::before, body::after { display:none; }
+    .topbar, .hero, .work, .pricing, .about, .contact, .footer { animation:none; }
+    .topbar { padding:18px 0; }
+    .nav { gap:3px; }
+    .nav a, .nav-contact { padding:8px 12px; border-radius:3px; }
+    .hero { padding:58px 0 42px; }
+    h1 { font-size:clamp(44px,7vw,76px); letter-spacing:-.055em; }
+    h2 { letter-spacing:-.035em; }
+    .hero-note, .hero-index { border-radius:3px; box-shadow:none; }
+    .work { padding:38px 0 62px; }
+    .section-head { margin-bottom:18px; }
+    .filters { position:static; padding:0; border:0; background:none; box-shadow:none; gap:7px; margin-bottom:18px; }
+    .filter { border-radius:3px; padding:8px 13px; background:#111; }
+    .filter.active { box-shadow:none; }
+    .project-view { max-width:820px; }
+    #projects.grid { display:block; width:100%; }
+    #projects .card { width:100%; max-width:820px; margin:0; border:1px solid #292929; border-radius:3px; background:#111; box-shadow:none; animation:none; }
+    #projects .card:hover { transform:none; box-shadow:none; border-color:rgba(182,255,0,.38); }
+    #projects .media { aspect-ratio:16/9; max-height:420px; background:#080808; }
+    #projects .card-body { padding:18px 20px 20px; }
+    #projects .card h3 { font-size:20px; line-height:1.3; margin:7px 0 5px; }
+    #projects .card p { max-width:680px; color:#aaa; font-size:14px; line-height:1.65; margin-bottom:0; }
+    .project-controls { display:flex; align-items:center; justify-content:space-between; max-width:820px; padding-top:13px; }
+    .project-controls[hidden] { display:none; }
+    .project-position { color:#a3a3a3; font-size:12px; font-variant-numeric:tabular-nums; letter-spacing:.08em; }
+    .project-arrows { display:flex; gap:7px; }
+    .project-arrows button { width:42px; height:38px; border:1px solid #343434; border-radius:3px; background:#111; color:#eee; font-size:21px; line-height:1; transition:background .18s,border-color .18s,color .18s; }
+    .project-arrows button:hover:not(:disabled) { color:#0A0A0A; background:#B6FF00; border-color:#B6FF00; }
+    .project-arrows button:disabled { opacity:.3; cursor:default; }
+    @keyframes projectNext { from { opacity:0; transform:translateX(14px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes projectPrev { from { opacity:0; transform:translateX(-14px); } to { opacity:1; transform:translateX(0); } }
+    #projects.project-enter-next .card { animation:projectNext .22s ease-out both; }
+    #projects.project-enter-prev .card { animation:projectPrev .22s ease-out both; }
+    .price-card, .price-card.featured { border-radius:3px; box-shadow:none; }
+    .price-policy { border-radius:3px; }
+    .contributed-card { border-radius:0; box-shadow:none; }
+    .contributed-avatar { border-radius:3px; }
+    .contribution-dialog, .contact-dialog, .admin-box { border-radius:3px; box-shadow:none; }
+    .button, .links a, .nav-contact, .filter { border-radius:3px; }
+    .show-more, .work-actions { display:none !important; }
+    @media (max-width:700px) {
+      .wrap { width:calc(100% - 32px); }
+      .topbar { align-items:flex-start; gap:12px; }
+      .nav { flex-wrap:wrap; justify-content:flex-end; font-size:12px; }
+      .nav a, .nav-contact { padding:7px 8px; }
+      .hero { grid-template-columns:1fr; padding:42px 0 30px; gap:18px; }
+      .hero-note { width:100%; }
+      .work { padding-top:28px; }
+      #projects .media { aspect-ratio:16/10; max-height:300px; }
+      #projects .card-body { padding:15px; }
+      #projects .card h3 { font-size:18px; }
+      .project-controls { padding-top:10px; }
+      .project-arrows button { width:44px; height:42px; }
+      .price-card, .price-card.featured { grid-template-columns:1fr 1fr; }
+      .contributed-grid { grid-template-columns:1fr; }
+    }
+    @media (prefers-reduced-motion:reduce) { #projects.project-enter-next .card, #projects.project-enter-prev .card { animation:none; } }
+
+
+    /* v18 — a straightforward personal portfolio */
+    :root {
+      --bg:#0A0A0A;
+      --panel:#111;
+      --panel-2:#171717;
+      --text:#ededed;
+      --muted:#a3a3a3;
+      --line:#292929;
+      --accent:#B6FF00;
+      --accent-ink:#0A0A0A;
+      --max:1120px;
+    }
+    html, body { background:#0A0A0A; color:var(--text); }
+    body { font-family:Arial, Helvetica, sans-serif; line-height:1.55; }
+    body::before, body::after { display:none !important; }
+    h1,h2,h3,.brand,.price-amount { font-family:Arial, Helvetica, sans-serif; }
+    .wrap { width:min(1120px, calc(100% - 64px)); }
+
+    .topbar { min-height:66px; padding:14px 0; border-bottom:1px solid var(--line); }
+    .brand { gap:9px; font-size:18px; font-weight:700; letter-spacing:-.04em; }
+    .brand-mark { width:25px; height:25px; border-radius:0; font-size:13px; }
+    .nav { gap:18px; font-size:13px; }
+    .nav a, .nav-contact { padding:6px 0; border:0; border-radius:0; background:none; color:#bdbdbd; }
+    .nav a:hover { color:var(--accent); background:none; transform:none; }
+    .nav-contact { color:var(--accent); border-bottom:1px solid var(--accent); }
+    .nav-contact:hover { color:var(--text); border-color:var(--text); background:none; transform:none; }
+
+    .hero { min-height:300px; padding:65px 0 58px; grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr); align-items:end; gap:50px; border-bottom:1px solid var(--line); }
+    .eyebrow { color:#aaa; font-size:12px; font-weight:400; letter-spacing:.04em; text-transform:none; }
+    .status-dot { width:6px; height:6px; box-shadow:none; }
+    h1 { max-width:none; margin:18px 0 14px; font-size:clamp(48px,7vw,78px); line-height:.95; font-weight:700; letter-spacing:-.065em; }
+    h1 span { color:var(--accent); }
+    .hero-copy { max-width:520px; color:#bcbcbc; font-size:16px; line-height:1.6; }
+    .hero-work-link { display:inline-flex; gap:16px; align-items:center; margin-top:14px; padding:8px 0; border:0; border-bottom:1px solid var(--accent); color:var(--text); font-size:13px; }
+    .hero-work-link:hover { color:var(--accent); }
+    .hero-aside { align-self:end; padding:0 0 5px 22px; border-left:2px solid var(--accent); }
+    .hero-aside p { margin:0 0 9px; color:#eee; font-size:15px; }
+    .hero-aside div { max-width:270px; color:#999; font-size:13px; line-height:1.9; }
+    .hero-aside span { color:var(--accent); padding:0 3px; }
+
+    .work { padding:52px 0 66px; }
+    .section-head { margin-bottom:20px; align-items:end; }
+    .section-kicker { color:#999 !important; font-size:11px; font-weight:400; letter-spacing:.06em; text-transform:none; }
+    h2 { margin-top:4px; font-size:clamp(29px,4vw,40px); font-weight:700; letter-spacing:-.045em; }
+    h2 span { color:var(--accent) !important; }
+    #work-count { padding-bottom:5px; color:#888; font-size:12px; }
+    .filters { position:static; display:flex; gap:18px; margin:0 0 17px; padding:0 0 12px; overflow-x:auto; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; box-shadow:none; }
+    .filter { padding:5px 0; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; color:#929292; font-size:13px; white-space:nowrap; }
+    .filter:hover { color:#eee; border-color:#555; background:none; }
+    .filter.active { color:var(--accent); border-color:var(--accent); background:none; box-shadow:none; }
+
+    .project-view { width:100%; max-width:980px; }
+    #projects.grid { display:block; width:100%; }
+    #projects .card { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(240px,.75fr); width:100%; max-width:none; min-height:340px; margin:0; overflow:hidden; border:1px solid #292929; border-radius:0; background:#101010; box-shadow:none; animation:none; }
+    #projects .card:hover { border-color:#414141; transform:none; box-shadow:none; }
+    #projects .media { min-height:340px; aspect-ratio:auto; max-height:none; background:#050505; }
+    #projects .media iframe, #projects .media video { object-fit:contain; }
+    #projects .media > img { object-fit:contain !important; }
+    #projects .card-body { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:30px; border-left:1px solid #292929; }
+    #projects .card-meta { margin-bottom:16px; }
+    #projects .tag { padding:0; border:0; border-radius:0; background:none; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+    #projects .card h3 { margin:0 0 10px; font-size:clamp(22px,3vw,30px); line-height:1.15; letter-spacing:-.04em; }
+    #projects .card p { margin:0; color:#aaa; font-size:14px; line-height:1.7; }
+    .project-controls { display:flex; align-items:center; justify-content:space-between; max-width:980px; padding-top:12px; }
+    .project-position { color:#888; font-size:12px; letter-spacing:.03em; }
+    .project-arrows { gap:5px; }
+    .project-arrows button { width:42px; height:38px; border:1px solid #333; border-radius:0; background:transparent; color:#eee; font-size:19px; }
+    .project-arrows button:hover:not(:disabled) { color:#0A0A0A; background:var(--accent); border-color:var(--accent); }
+
+    .pricing { padding:58px 0 60px; background:#101010; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .pricing .section-head { margin-bottom:12px; }
+    .pricing-intro { max-width:620px; margin:10px 0 24px; color:#aaa; font-size:14px; line-height:1.7; }
+    .price-list { display:grid; grid-template-columns:1fr 1fr; gap:0 34px; border-top:1px solid #363636; }
+    .price-card, .price-card.featured { display:block; min-width:0; padding:22px 0 20px; border:0; border-bottom:1px solid #363636; border-radius:0; background:none; box-shadow:none; }
+    .price-type { color:var(--accent) !important; font-size:12px; letter-spacing:.05em; }
+    .price-amount { margin:8px 0 4px; color:#f0f0f0; font-size:clamp(34px,4vw,46px); font-weight:700; letter-spacing:-.055em; }
+    .price-amount span { color:#999; font-size:14px; font-weight:400; }
+    .price-subtitle { margin:0 0 15px; color:#999; font-size:13px; }
+    .price-divider { margin:13px 0; background:#333; }
+    .price-extra { padding:5px 0; font-size:13px; }
+    .price-extra span:first-child { color:#aaa; }
+    .price-extra strong { color:var(--accent); font-size:14px; }
+    .price-notes { margin:12px 0 0; padding-left:17px; color:#aaa; font-size:12px; line-height:1.8; }
+    .price-policy { display:block; margin-top:19px; padding:15px 17px; border:1px solid #3b4e16; border-left:3px solid var(--accent); border-radius:0; background:#12170a; }
+    .price-policy-mark { display:none; }
+    .price-policy strong { margin:0 0 4px; color:var(--accent); font-size:13px; }
+    .price-policy p { color:#bdbdbd; font-size:13px; line-height:1.6; }
+    .price-footnote { margin-top:12px; color:#888; font-size:12px; }
+
+    .contributed-section { padding:58px 0 65px; }
+    .contributed-head { margin-bottom:20px; }
+    .contributed-head p { margin:8px 0 0; color:#999 !important; font-size:14px; }
+    .contributed-tabs { gap:16px; margin:0 0 12px; border-bottom:1px solid var(--line); }
+    .contributed-tab { padding:7px 0 9px; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; color:#999; font-size:13px; }
+    .contributed-tab.active, .contributed-tab:hover { border-color:var(--accent); background:none; color:var(--accent); }
+    .contributed-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px; }
+    .contributed-card { min-height:82px; padding:13px 0; gap:14px; border:0; border-bottom:1px solid #292929; border-radius:0; background:none !important; box-shadow:none; }
+    .contributed-card:hover { transform:none; border-color:#444; background:none !important; }
+    .contributed-avatar { width:48px; height:48px; flex-basis:48px; border-radius:0; background:#1b1b1b; color:var(--accent); font-size:16px; }
+    .contributed-info strong { color:#eee; font-size:15px; font-weight:600; }
+    .contributed-info .contributed-kind { margin-top:2px; color:#888; font-size:11px; letter-spacing:0; text-transform:none; }
+    .contributed-info .contributed-members { margin-top:2px; color:#aaa; font-size:12px; }
+    .contributed-arrow { color:var(--accent); }
+
+    .contact { padding:54px 0 38px; border-top:1px solid var(--line); }
+    .contact-row { align-items:center; }
+    .contact h2 { max-width:450px; }
+    .contact p { max-width:480px; color:#999; font-size:14px; }
+    .links { gap:15px; }
+    .links a, .links .button, .button { padding:8px 12px; border:1px solid #333; border-radius:0; background:none; font-size:13px; }
+    .links a:hover, .button:hover { color:var(--accent); border-color:var(--accent); }
+    .contact-trigger { color:#0A0A0A !important; background:var(--accent) !important; border-color:var(--accent) !important; }
+    .footer { border-top:1px solid var(--line); color:#777; }
+
+    @media(max-width:760px) {
+      .wrap { width:calc(100% - 36px); }
+      .topbar { align-items:center; }
+      .nav { flex-wrap:wrap; justify-content:flex-end; gap:10px; font-size:12px; }
+      .nav a, .nav-contact { padding:5px 0; }
+      .hero { min-height:0; grid-template-columns:1fr; gap:22px; padding:46px 0 38px; }
+      h1 { font-size:clamp(45px,12vw,68px); }
+      .hero-aside { max-width:420px; }
+      .work { padding:38px 0 48px; }
+      #projects .card { grid-template-columns:1fr; min-height:0; }
+      #projects .media { min-height:0; aspect-ratio:16/10; max-height:320px; }
+      #projects .card-body { min-height:145px; padding:18px; border-left:0; border-top:1px solid #292929; }
+      #projects .card h3 { font-size:22px; }
+      .price-list { grid-template-columns:1fr; }
+      .price-card, .price-card.featured { padding:19px 0; }
+      .price-amount { font-size:39px; }
+      .contributed-grid { grid-template-columns:1fr; }
+      .contributed-section { padding:42px 0 48px; }
+      .contact-row { align-items:flex-start; flex-direction:column; }
+    }
+    @media(max-width:420px) {
+      .brand { font-size:16px; }
+      .nav { gap:8px; font-size:11px; }
+      .nav a, .nav-contact { padding:4px 0; }
+      .filters { gap:13px; }
+      #projects .media { aspect-ratio:4/3; }
+      .links { gap:7px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #projects.project-enter-next .card, #projects.project-enter-prev .card { animation:none; }
+    }
+
+  
+    /* Simple section navigation */
+    .site-page { display:none; min-height: calc(100vh - 150px); }
+    .site-page.is-active { display:block; animation: pageIn .22s ease both; }
+    @keyframes pageIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+    .home-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--line); margin-top:48px; }
+    .home-menu a { min-height:76px; display:grid; grid-template-columns:42px 1fr 24px; align-items:center; gap:12px; padding:15px 12px; border-bottom:1px solid var(--line); color:var(--text); }
+    .home-menu a:nth-child(odd) { border-right:1px solid var(--line); }
+    .home-menu a span { color:var(--accent); font-size:12px; }
+    .home-menu a strong { font-size:17px; font-weight:600; }
+    .home-menu a b { color:var(--accent); font-size:21px; font-weight:400; text-align:right; }
+    .home-menu a:hover strong { color:var(--accent); }
+    .nav a[aria-current="page"] { color:var(--accent); }
+    @media(max-width:700px) {
+      .home-menu { grid-template-columns:1fr; margin-top:32px; }
+      .home-menu a:nth-child(odd) { border-right:0; }
+      .home-menu a { min-height:65px; }
+      .nav { flex-wrap:wrap; justify-content:flex-end; gap:2px; }
+      .nav a { padding:7px 8px; font-size:12px; }
+      .site-page { min-height:calc(100vh - 130px); }
+    }
+    @media(prefers-reduced-motion:reduce) { .site-page.is-active { animation:none; } }
+
   </style>
 </head>
 <body>
   <header class="wrap topbar">
     <a class="brand" href="#" aria-label="Banikta home"><span class="brand-mark">B</span><span>banikta<span style="color:var(--accent)">.</span></span></a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#prices">Prices</a>
-      <a href="#contributed-to">Contributed to</a>
-      <button type="button" class="nav-contact" data-open-contact>Contact</button>
+      <a href="#home" data-page-link="home">Home</a>
+      <a href="#work" data-page-link="work">Work</a>
+      <a href="#prices" data-page-link="prices">Prices</a>
+      <a href="#contributed-to" data-page-link="contributed">Contributed to</a>
+      <a href="#contact" data-page-link="contact">Contact</a>
     </nav>
   </header>
 
   <main>
-    <section class="wrap hero">
+    <section class="wrap hero site-page is-active" id="page-home" data-page="home">
       <div class="hero-main">
         <div class="eyebrow"><span class="status-dot"></span> Roblox animator · Portfolio</div>
         <h1>Hi, I’m <span>Banikta.</span></h1>
         <p class="hero-copy">I create animations, maps, 3D renders and scripts for Roblox.</p>
         <a class="hero-work-link" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
       </div>
-      <aside class="hero-index" aria-label="Areas of work">
-        <div class="hero-index-top"><span>WHAT I DO</span><span>01 — 04</span></div>
-        <div class="hero-index-row"><span>01</span><strong>Animation</strong><span>R6 / Rigs</span></div>
-        <div class="hero-index-row"><span>02</span><strong>World building</strong><span>Maps</span></div>
-        <div class="hero-index-row"><span>03</span><strong>Studio renders</strong><span>GFX</span></div>
-        <div class="hero-index-row"><span>04</span><strong>Development</strong><span>Scripts</span></div>
-      </aside>
+      <div class="hero-aside">
+        <p>Working in Roblox Studio.</p>
+        <div>Animation <span>·</span> Maps <span>·</span> Renders <span>·</span> Scripting</div>
+      </div>
+      <div class="home-menu" aria-label="Portfolio sections">
+        <a href="#work" data-page-link="work"><span>01</span><strong>Selected work</strong><b>→</b></a>
+        <a href="#prices" data-page-link="prices"><span>02</span><strong>Prices</strong><b>→</b></a>
+        <a href="#contributed-to" data-page-link="contributed"><span>03</span><strong>Games & collaborations</strong><b>→</b></a>
+        <a href="#contact" data-page-link="contact"><span>04</span><strong>Contact</strong><b>→</b></a>
+      </div>
     </section>
 
+    <div class="site-page" id="page-work" data-page="work">
     <section class="wrap work" id="work">
       <div class="section-head">
         <div><div class="section-kicker">Selected projects</div><h2>My work<span style="color:var(--accent)">.</span></h2></div>
         <div id="work-count" class="section-kicker">Loading projects…</div>
       </div>
       <div class="filters" id="filters"></div>
-      <div class="grid" id="projects">
-        <div class="empty"><strong>Loading animations…</strong>Please wait a moment.</div>
+      <div class="project-view" id="project-view">
+        <div class="grid" id="projects">
+          <div class="empty"><strong>Loading animations…</strong>Please wait a moment.</div>
+        </div>
+        <div class="project-controls" id="project-controls" hidden aria-label="Project navigation">
+          <span class="project-position" id="project-position" aria-live="polite">01 / 01</span>
+          <div class="project-arrows">
+            <button type="button" id="project-prev" aria-label="Previous project">←</button>
+            <button type="button" id="project-next" aria-label="Next project">→</button>
+          </div>
+        </div>
       </div>
-      <div class="work-actions" id="work-actions" hidden><button class="show-more" type="button" id="show-more">Show More <span aria-hidden="true">↗</span></button></div>
     </section>
+    </div>
 
+    <div class="site-page" id="page-prices" data-page="prices">
     <section class="pricing" id="prices">
       <div class="wrap">
         <div class="section-head">
@@ -1123,7 +1367,9 @@
         <p class="price-footnote">All prices are listed in Robux (R$). To discuss a commission, use the Contact button and message me on Discord.</p>
       </div>
     </section>
+    </div>
 
+    <div class="site-page" id="page-contributed" data-page="contributed">
     <section class="wrap contributed-section" id="contributed-to">
       <div class="contributed-head">
         <div><div class="section-kicker">Community & collaborations</div><h2>Contributed to</h2><p style="color:var(--muted);margin-top:8px">Games, creators, and communities I’ve been part of.</p></div>
@@ -1131,7 +1377,9 @@
       <div class="contributed-tabs" id="contributed-tabs" aria-label="Contribution categories"></div>
       <div class="contributed-grid" id="contributed-grid"><p class="contributed-empty">Loading contributions…</p></div>
     </section>
+    </div>
 
+    <div class="site-page" id="page-contact" data-page="contact">
     <section class="wrap contact" id="contact">
       <div class="contact-row">
         <div><div class="section-kicker">My Socials</div><h2>Find me around the internet.</h2><p>Want to ask about a project or just say hi? Discord is the easiest way to reach me.</p></div>
@@ -1142,6 +1390,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <section class="admin-panel" id="admin-panel">
       <div class="wrap">
@@ -1271,6 +1520,8 @@
     let categories = [];
     let animations = [];
     let currentFilter = null;
+    let currentProjects = [];
+    let projectIndex = 0;
     let categoryScreenOpen = false;
     let currentUser = null;
     let editingAnimation = null;
@@ -1293,6 +1544,16 @@
       }[ch]));
     }
 
+    function safeHttpUrl(value) {
+      try {
+        const url = new URL(String(value || ""), window.location.href);
+        if (url.protocol !== "https:") return "";
+        return safeText(url.href);
+      } catch (_) {
+        return "";
+      }
+    }
+
     function categoryName(id) {
       const found = categories.find(c => String(c.id) === String(id));
       return found ? found.name : "Uncategorized";
@@ -1303,7 +1564,7 @@
         const parsed = new URL(url);
         let id = "";
         if (parsed.hostname === "youtu.be") id = parsed.pathname.slice(1);
-        else if (parsed.hostname.endsWith("youtube.com")) {
+        else if (["youtube.com", "www.youtube.com", "m.youtube.com"].includes(parsed.hostname)) {
           if (parsed.pathname === "/watch") id = parsed.searchParams.get("v") || "";
           else if (parsed.pathname.startsWith("/embed/") || parsed.pathname.startsWith("/shorts/")) id = parsed.pathname.split("/")[2] || "";
         }
@@ -1427,7 +1688,8 @@
 
     function avatarMarkup(name, url, className = "contributed-avatar") {
       const fallback = initials(name);
-      return `<div class="${className}">${url ? `<img class="lightbox-image" src="${safeText(url)}" alt="${safeText(name)} icon" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.textContent='${safeText(fallback)}'">` : safeText(fallback)}</div>`;
+      const imageUrl = safeHttpUrl(url);
+      return `<div class="${className}">${imageUrl ? `<img class="lightbox-image" src="${imageUrl}" alt="${safeText(name)} icon" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : safeText(fallback)}</div>`;
     }
 
     function renderContributedPublic() {
@@ -1445,10 +1707,11 @@
       if (!visibleItems.length) { root.innerHTML = `<p class="contributed-empty">Nothing here yet.</p>`; return; }
       root.innerHTML = visibleItems.map(item => {
         const isGame = item.kind === "game";
-        const noGamePage = isGame && !item.url && item.game_discord_url;
+        const gameDiscordUrl = safeHttpUrl(item.game_discord_url);
+        const noGamePage = isGame && !item.url && gameDiscordUrl;
         const tag = noGamePage ? "a" : "button";
         const attrs = noGamePage
-          ? `href="${safeText(item.game_discord_url)}" target="_blank" rel="noopener noreferrer"`
+          ? `href="${gameDiscordUrl}" target="_blank" rel="noopener noreferrer"`
           : `type="button" data-contribution-open="${safeText(item.id)}"`;
         const avatar = isGame ? "" : (item.avatar_url || "");
         return `<${tag} class="contributed-card${isGame ? " is-game" : ""}" ${attrs} style="--card-a:rgba(105,116,132,.22);--card-b:rgba(55,62,74,.12);text-align:left;width:100%;font:inherit;cursor:pointer">
@@ -1497,8 +1760,10 @@
       $("contribution-modal-title").textContent = item.name;
       $("contribution-modal-avatar").innerHTML = avatarMarkup(item.name, item.avatar_url || "");
       const links = [];
-      if (item.url) links.push(`<a href="${safeText(item.url)}" target="_blank" rel="noopener noreferrer">${item.kind === "game" ? "Open game page ↗" : item.kind === "youtube" ? "YouTube channel ↗" : "Open link ↗"}</a>`);
-      if (item.kind === "game" && item.game_discord_url) links.push(`<a href="${safeText(item.game_discord_url)}" target="_blank" rel="noopener noreferrer">Game’s Discord server ↗</a>`);
+      const itemUrl = safeHttpUrl(item.url);
+      const discordUrl = safeHttpUrl(item.game_discord_url);
+      if (itemUrl) links.push(`<a href="${itemUrl}" target="_blank" rel="noopener noreferrer">${item.kind === "game" ? "Open game page ↗" : item.kind === "youtube" ? "YouTube channel ↗" : "Open link ↗"}</a>`);
+      if (item.kind === "game" && discordUrl) links.push(`<a href="${discordUrl}" target="_blank" rel="noopener noreferrer">Game’s Discord server ↗</a>`);
       $("contribution-modal-links").innerHTML = links.join("");
       $("contribution-modal-description").textContent = item.kind === "game" ? "" : "Creator page";
       $("contribution-modal").classList.add("open");
@@ -1567,7 +1832,10 @@
 
     function setContributionPreview(url, name, note) {
       const root = $("contributed-preview-avatar");
-      root.innerHTML = url ? `<img src="${safeText(url)}" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.remove();this.parentElement.textContent='${safeText(initials(name))}'">` : safeText(initials(name));
+      const imageUrl = safeHttpUrl(url);
+      root.innerHTML = imageUrl ? `<img src="${imageUrl}" alt="" style="width:100%;height:100%;object-fit:cover">` : safeText(initials(name));
+      const image = root.querySelector("img");
+      if (image) image.addEventListener("error", () => { image.remove(); root.textContent = initials(name); }, { once: true });
       $("contributed-preview-note").textContent = note || (url ? "Avatar URL set (auto-loaded or custom)" : "No avatar found yet — initials will be shown as fallback");
     }
 
@@ -1615,17 +1883,14 @@
 
     function projectCard(a) {
       let media = `<div class="media-empty"><span>▶</span></div>`;
+      const mediaUrl = safeHttpUrl(a.video_url || "");
       if (a.video_type === "youtube") {
         const embed = youtubeEmbed(a.video_url || "");
-        if (embed) {
-          // Keep playback on the portfolio page using YouTube's official embedded player.
-          // This is not an MP4 conversion; YouTube still hosts and streams the video.
-          media = `<iframe src="${embed}?playsinline=1&controls=1&rel=0" title="${safeText(a.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-        }
-      } else if (a.video_type === "upload" && a.video_url) {
-        media = `<video src="${safeText(a.video_url)}" controls preload="metadata" playsinline></video>`;
-      } else if (a.video_type === "image" && a.video_url) {
-        media = `<img class="lightbox-image" src="${safeText(a.video_url)}" alt="${safeText(a.title)} render" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080808">`;
+        if (embed) media = `<iframe src="${safeText(embed)}?playsinline=1&controls=1&rel=0" title="${safeText(a.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      } else if (a.video_type === "upload" && mediaUrl) {
+        media = `<video src="${mediaUrl}" controls preload="metadata" playsinline></video>`;
+      } else if (a.video_type === "image" && mediaUrl) {
+        media = `<img class="lightbox-image" src="${mediaUrl}" alt="${safeText(a.title)} render" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0A0A0A">`;
       }
       return `<article class="card"><div class="media">${media}</div><div class="card-body"><div class="card-meta"><span class="tag">${safeText(categoryName(a.category_id))}</span></div><h3>${safeText(a.title)}</h3>${a.description ? `<p>${safeText(a.description)}</p>` : ""}</div></article>`;
     }
@@ -1634,19 +1899,38 @@
       return categories.find(c => String(c.id) === String(currentFilter));
     }
 
-    function renderProjects() {
+    function renderProjects(direction = "none") {
       const root = $("projects");
       const category = selectedCategory();
-      const visible = newestFirst(animations.filter(a => category && String(a.category_id) === String(category.id)));
-      const preview = visible.slice(0, 6);
-      $("work-count").textContent = `${visible.length} ${visible.length === 1 ? "project" : "projects"}`;
-      $("work-actions").hidden = visible.length <= 6;
-      if (!visible.length) {
+      currentProjects = newestFirst(animations.filter(a => category && String(a.category_id) === String(category.id)));
+      if (projectIndex >= currentProjects.length) projectIndex = Math.max(0, currentProjects.length - 1);
+      if (!currentProjects.length) projectIndex = 0;
+      const controls = $("project-controls");
+      if (!currentProjects.length) {
+        $("work-count").textContent = "0 projects";
+        controls.hidden = true;
         root.innerHTML = `<div class="empty"><strong>${animations.length ? "Nothing in this category yet." : "The portfolio is just getting started."}</strong>${animations.length ? "Choose another category to explore more work." : "New animations will appear here soon."}</div>`;
         return;
       }
-      root.innerHTML = preview.map(projectCard).join("");
+      $("work-count").textContent = `${currentProjects.length} ${currentProjects.length === 1 ? "project" : "projects"}`;
+      root.classList.remove("project-enter-next", "project-enter-prev");
+      // Restart the short transition when a visitor changes the selected project.
+      void root.offsetWidth;
+      if (direction === "next") root.classList.add("project-enter-next");
+      if (direction === "prev") root.classList.add("project-enter-prev");
+      root.innerHTML = projectCard(currentProjects[projectIndex]);
+      controls.hidden = currentProjects.length < 2;
+      $("project-position").textContent = `${String(projectIndex + 1).padStart(2, "0")} / ${String(currentProjects.length).padStart(2, "0")}`;
+      $("project-prev").disabled = projectIndex === 0;
+      $("project-next").disabled = projectIndex === currentProjects.length - 1;
       if (categoryScreenOpen) renderCategoryScreen();
+    }
+
+    function moveProject(step) {
+      const nextIndex = projectIndex + step;
+      if (nextIndex < 0 || nextIndex >= currentProjects.length) return;
+      projectIndex = nextIndex;
+      renderProjects(step > 0 ? "next" : "prev");
     }
 
     function renderCategoryScreen() {
@@ -1926,12 +2210,14 @@
       const button = event.target.closest("button[data-category]");
       if (!button) return;
       currentFilter = button.dataset.category;
+      projectIndex = 0;
       if (categoryScreenOpen) closeCategoryScreen();
       renderFilters();
       renderProjects();
     });
 
-    $("show-more").addEventListener("click", openCategoryScreen);
+    $("project-prev").addEventListener("click", () => moveProject(-1));
+    $("project-next").addEventListener("click", () => moveProject(1));
     $("close-category-screen").addEventListener("click", closeCategoryScreen);
     $("category-screen").addEventListener("click", event => { if (event.target === $("category-screen")) closeCategoryScreen(); });
 
@@ -2330,5 +2616,39 @@ Cancel to keep this category.`);
 
     initialize();
   </script>
+
+  <script>
+    (() => {
+      const pages = [...document.querySelectorAll('.site-page[data-page]')];
+      const links = [...document.querySelectorAll('[data-page-link]')];
+      const names = { home:'home', work:'work', prices:'prices', 'contributed-to':'contributed', contact:'contact' };
+      function showPage(name, updateHash = false) {
+        if (!pages.some(page => page.dataset.page === name)) name = 'home';
+        pages.forEach(page => page.classList.toggle('is-active', page.dataset.page === name));
+        links.forEach(link => {
+          const active = link.dataset.pageLink === name;
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        if (updateHash) {
+          const hash = name === 'contributed' ? 'contributed-to' : name;
+          history.pushState({ page:name }, '', '#' + hash);
+        }
+        window.scrollTo({ top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      function fromHash() {
+        const key = location.hash.replace(/^#/, '') || 'home';
+        showPage(names[key] || key, false);
+      }
+      links.forEach(link => link.addEventListener('click', event => {
+        event.preventDefault();
+        showPage(link.dataset.pageLink, true);
+      }));
+      window.addEventListener('popstate', fromHash);
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
+
 </body>
 </html>
